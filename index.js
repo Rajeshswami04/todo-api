@@ -1,3 +1,7 @@
+import swaggerUi from "swagger-ui-express"
+import {readFileSync} from "fs";
+const openaiSpec=JSON.parse(readFileSync('./openapi.json','utf-8'))
+
 let tasks = [
   { id: 1, title: "Do DSA/CP", done: false },
   { id: 2, title: "Learn DEv", done: false },
@@ -58,5 +62,7 @@ app.delete('/tasks/:id', (req, res) => {
   tasks.splice(i, 1);
   res.status(204).send();
 });
+
+app.use('/docs',swaggerUi.serve,swaggerUi.setup(openaiSpec));
 
 app.listen(3000, () => console.log('Listening on http://localhost:3000'));
