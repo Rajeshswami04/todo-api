@@ -4,8 +4,7 @@ let tasks = [
   { id: 3, title: "Learn ML/DL", done: true },
 ];
 
-
-
+let nextid=4;
 import express from "express"
 const app = express();
 app.use(express.json());
@@ -23,5 +22,16 @@ app.get('/tasks/:id',(req,res)=>{
     res.json(t);
 
 })
+app.post('/tasks',(req,res)=>{
+    const {title}=req.body;
+    if(!title || title.trim()===''){
+        return res.status(400).json({error:"title is required"});
+    }
+    const t={id:nextid++,title,done:false};
+    tasks.push(t);
+    res.status(201).json(t);
+})
+
+
 
 app.listen(3000, () => console.log('Listening on http://localhost:3000'));
