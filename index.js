@@ -33,5 +33,30 @@ app.post('/tasks',(req,res)=>{
 })
 
 
+app.put('/tasks/:id',(req,res)=>{
+    const t=t.find(p=>p.id===Number(req.params.id));
+    if(!t){
+        return res.status(404).json({error:`task ${req.params.id} not found`});
+    }
+    const {title,done}=req.body;
+    if(title!==undefined){
+        if(title.trim()===''){
+            return res.status(400).json({error:"title cannot be empty"});
+        }
+        t.title=title;
+    }
+    if(done!==undefined)t.done=done;
+    res.json(t);
+})
+
+
+app.delete('/tasks/:id', (req, res) => {
+  const i = tasks.findIndex(t => t.id === Number(req.params.id));
+  if (i === -1) {
+    return res.status(404).json({ error: `task ${req.params.id} not found` });
+  }
+  tasks.splice(i, 1);
+  res.status(204).send();
+});
 
 app.listen(3000, () => console.log('Listening on http://localhost:3000'));
